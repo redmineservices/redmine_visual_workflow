@@ -1,0 +1,8 @@
+<%= title [l(:avw_title), visual_workflows_path(@context.except(:role_id))], l(:label_user_plural) %>
+<p><%= @tracker.name %> · <%= @selected_project.name %> · <strong><%= @role.name %></strong></p>
+<p><%= l(:avw_members) %></p>
+<% if @users.any? %>
+  <ul><% @users.each do |user| %><li><%= link_to_user user %></li><% end %></ul>
+<% else %>
+  <p class="nodata"><%= l(:label_no_data) %></p>
+<% end %>

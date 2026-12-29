@@ -1,0 +1,33 @@
+<% back = visual_workflows_path(tracker_id: @tracker.id, task: @setup.arguments[:task], source_id: @setup.source&.id) %>
+<%= title [l(:avw_title), back], l(:avw_review_copy) %>
+<div class="box">
+  <h3><%= l(:avw_copy_workflow) %></h3>
+  <p><%= l(:avw_source_tracker) %> · <strong><%= @setup.source.name %> / <%= @setup.source_role.name %></strong></p>
+  <p><%= l(:avw_target_tracker) %> · <strong><%= @tracker.name %> / <%= @setup.role.name %></strong></p>
+  <% if @setup.overwrite? %><p class="warning"><%= l(:avw_copy_scope) %></p><% end %>
+  <% [[l(:avw_before), @setup.before], [l(:avw_after), @setup.after]].each do |heading, rows| %>
+    <% transitions, permissions = rows.partition { |row| row.first == 'WorkflowTransition' } %>
+    <details class="avw-review" <%= 'open' if rows.size.between?(1, 8) %>>
+      <summary><strong><%= heading %></strong> · <%= l(:label_status_transitions) %> (<%= transitions.size %>) · <%= l(:label_fields_permissions) %> (<%= permissions.size %>)</summary>
+      <ul>
+        <% transitions.each do |_, from, to, author, assignee| %>
+          <% flags = [(:avw_author if author), (:avw_assignee if assignee)].compact %>
+          <li><%= @names.fetch(from, from) %> → <%= @names.fetch(to, to) %> · <%= (flags.presence || [:avw_always]).map { |key| l(key) }.join(' / ') %></li>
+        <% end %>
+        <% permissions.each do |_, from, _, _, _, field, rule| %>
+          <li><%= @names.fetch(from, from) %> · <%= @fields.fetch(field.to_i, field) %> · <%= rule %></li>
+        <% end %>
+      </ul>
+    </details>
+  <% end %>
+  <p><%= l(:avw_impact, total: @setup.impact.size) %></p>
+  <ul><% @setup.impact.each do |project| %><li><%= project.name %></li><% end %></ul>
+  <%= form_tag apply_visual_setup_path do %>
+    <%= hidden_field_tag :tracker_id, @tracker.id %>
+    <%= hidden_field_tag :confirmation, @confirmation %>
+    <% if @setup.overwrite? %>
+      <p><label><%= check_box_tag :replace, '1', false, required: true %> <%= l(:avw_replace) %></label></p>
+    <% end %>
+    <%= submit_tag l(:avw_confirm) %> <%= link_to l(:button_cancel), back %>
+  <% end %>
+</div>

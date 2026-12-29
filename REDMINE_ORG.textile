@@ -1,0 +1,29 @@
+h1. Redmine Visual Workflow
+
+Design Redmine issue workflows with a diagram and an editable matrix. Start with a tracker and role, connect statuses, review changed rules and save them together. The plugin has its own Administration menu entry and shares the native Redmine workflow data.
+
+h2. Features
+
+* Add multiple statuses and drag connections between them.
+* Edit general, author and assignee transitions.
+* Configure read-only and required fields by status or in bulk.
+* Inspect project and role usage and review pending edits.
+* Copy workflows with a preview and overwrite confirmation.
+* Switch views without losing the current draft.
+
+h2. Compatibility
+
+* Preview release for Redmine 6.0 and 6.1.
+* English, French and Spanish.
+* Administrator access and JavaScript required.
+* No additional gems or plugin migrations.
+
+h2. Installation
+
+Download the release archive and extract it under @plugins/redmine_visual_workflow@. Reload Redmine and open *Administration → Visual Workflow*. Test on staging with a backup first. Changes affect all projects sharing the selected tracker and role.
+
+"Source, screenshots and guide":https://github.com/redmineservices/redmine_visual_workflow
+"Downloads":https://github.com/redmineservices/redmine_visual_workflow/releases
+"Report an issue":https://github.com/redmineservices/redmine_visual_workflow/issues
+
+Maintained by "Redmine Services":https://redmineservices.com under GPL-3.0-or-later.

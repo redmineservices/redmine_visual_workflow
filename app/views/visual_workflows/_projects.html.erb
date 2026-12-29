@@ -1,0 +1,21 @@
+<% if @overview.tracker_projects.empty? %>
+  <p class="nodata"><%= l(:label_no_data) %></p>
+<% else %>
+  <div class="avw-tools">
+    <p><%= l(:avw_pick_project) %></p>
+    <%= search_field_tag :avw_filter, nil, placeholder: l(:label_project), 'aria-label': l(:label_project) %>
+  </div>
+  <table class="list">
+    <thead><tr><th><%= l(:label_project) %></th><th><%= l(:avw_roles) %></th><th><%= l(:avw_statuses) %></th></tr></thead>
+    <tbody>
+      <% @overview.tracker_projects.each do |project| %>
+        <% path = visual_workflows_path(@context.merge(project_id: project.id)) %>
+        <tr>
+          <td><%= link_to project.name, path %></td>
+          <td><%= link_to @overview.roles_for(project).size, path, class: 'avw-link' %></td>
+          <td><%= render 'count', kind: 'statuses', items: @overview.statuses_for_project(project), role: project %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

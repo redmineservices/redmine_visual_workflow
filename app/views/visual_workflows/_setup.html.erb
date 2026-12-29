@@ -1,0 +1,45 @@
+<div class="avw-setup">
+  <% if @task == 'copy' %>
+    <%= form_tag visual_workflows_path, method: :get, class: 'avw-selector' do %>
+      <%= hidden_field_tag :tracker_id, @tracker.id %>
+      <%= hidden_field_tag :task, 'copy', id: nil %>
+      <%= label_tag :source_id, l(:avw_source_tracker) %>
+      <%= select_tag :source_id, options_from_collection_for_select(@trackers, :id, :name, @source.id),
+                     class: 'avw-state-picker', data: {reload_roles: true} %>
+      <noscript><%= submit_tag l(:button_apply) %></noscript>
+    <% end %>
+  <% end %>
+  <% choices = case @task
+               when 'new' then @overview.eligible_roles - @overview.roles
+               when 'edit' then @overview.roles
+               else @overview.eligible_roles
+               end %>
+  <% if choices.empty? || (@source && @source_roles.empty?) %>
+    <p class="nodata"><%= l(@task == 'new' ? :avw_all_configured : :avw_no_roles) %></p>
+  <% else %>
+    <% editing = @task != 'copy' %>
+    <%= form_tag(editing ? visual_workflows_path : review_visual_setup_path,
+                 method: editing ? :get : :post, id: 'avw-setup-form') do %>
+      <%= hidden_field_tag :tracker_id, @tracker.id, id: nil %>
+      <% if editing %>
+        <%= hidden_field_tag :view, 'roles' %>
+        <%= hidden_field_tag :start, '1' if @task == 'new' %>
+      <% else %>
+        <%= hidden_field_tag :task, @task, id: nil %>
+      <% end %>
+      <% if @source %>
+        <%= hidden_field_tag :source_id, @source.id, id: nil %>
+        <p><%= label_tag :source_role_id, l(:avw_source_role) %>
+        <%= select_tag :source_role_id, options_from_collection_for_select(@source_roles, :id, :name),
+                       class: 'avw-state-picker', prompt: l(:avw_choose_role), required: true %></p>
+      <% end %>
+      <p><%= label_tag :role_id, @source ? l(:avw_target_role) : l(:label_role) %>
+      <%= select_tag :role_id, options_from_collection_for_select(choices, :id, :name),
+                     class: 'avw-state-picker', prompt: l(:avw_choose_role), required: true %></p>
+      <% if @source %>
+        <p class="warning"><%= l(:avw_copy_scope) %></p>
+      <% end %>
+      <%= submit_tag l(editing ? :avw_open_editor : :avw_review_copy), name: nil %>
+    <% end %>
+  <% end %>
+</div>

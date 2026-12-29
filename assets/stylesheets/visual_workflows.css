@@ -1,0 +1,35 @@
+#avw { max-width: 1150px; margin: 20px 0; }
+#avw [hidden] { display: none !important; }
+#avw .avw-selector, #avw .avw-summary, #avw .avw-tools {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+}
+#avw .avw-selector label { font-weight: bold; }
+#avw_tracker { width: min(390px, 100%); }
+#avw .avw-summary { margin-top: 20px; padding: 16px; border: 1px solid #d5deeb; border-radius: 8px; }
+#avw .avw-summary h3 { margin: 0 auto 0 0; border: none; padding: 0; }
+#avw .avw-summary strong { font-size: 1.2em; }
+#avw .avw-tools { justify-content: space-between; margin: 12px 0; }
+#avw .avw-count { background: #eaf2fe; color: #174e93; border: 0; padding: 6px 12px; min-width: 48px; border-radius: 6px; cursor: pointer; }
+#avw .avw-count:hover { background: #d3e6ff; text-decoration: underline; }
+#avw .avw-count:disabled { background: transparent; color: inherit; cursor: default; text-decoration: none; }
+#avw table :is(th,td) { text-align: center; padding: 7px; }
+#avw table :is(th,td):first-child { text-align: left; width: 55%; }
+#avw .avw-badge { display: inline-block; background: hsl(var(--avw-hue) 65% 30%); color: white; text-align: center; min-width: 56px; padding: 5px 6px; border-radius: 6px; margin-right: 8px; font-size: 12px; font-weight: 700; }
+#avw dialog { width: min(540px, 85vw); padding: 22px; background: Canvas; color: CanvasText; border: none; border-radius: 10px; }
+#avw dialog::backdrop { background: #14213d66; }
+#avw dialog form { float: right; }
+#avw dialog button { cursor: pointer; border: none; background: transparent; }
+#avw dialog input { width: 100%; }
+#avw dialog ul { list-style: none; padding: 0; max-height: 55vh; overflow-y: auto; }
+#avw dialog li { padding: 10px 0; border-bottom: 1px solid #8798ae40; }
+#avw dialog small { opacity: .8; margin-left: 8px; }
+#avw .avw-nav { display: flex; flex-wrap: wrap; gap: 5px; margin: 18px 0; }
+#avw .avw-nav a, #avw .avw-link { display: inline-block; padding: 7px 15px; border-radius: 6px; background: #eaf2fe; color: #174e93; font-weight: bold; }
+#avw .avw-nav a[aria-current] { color: white; background: #245594; }
+#avw select { max-width: 100%; }
+#avw .avw-actions a:first-child::before { content: '+ '; }
+#avw .avw-setup { margin-top: 16px; }
+#avw .avw-setup label, #avw .avw-selector label { display: inline-block; min-width: 165px; font-weight: bold; }
+#avw #avw-setup-form { margin-top: 16px; border-top: 1px solid #d5deeb; padding-top: 8px; }
+#avw #avw-setup-form label { margin-right: 9px; }
+#avw .avw-select-search { width: 145px; margin-right: 6px; max-width: 100%; }

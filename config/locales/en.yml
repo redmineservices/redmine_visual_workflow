@@ -1,0 +1,95 @@
+en:
+  avw_title: "Visual Workflow (Preview)"
+  avw_choose: Select a tracker
+  avw_roles: Roles
+  avw_statuses: Statuses
+  avw_projects: Projects
+  avw_filter: Search roles or initials
+  avw_no_roles: No workflow transitions are configured for this tracker and eligible roles.
+  avw_by_project: By project
+  avw_by_role: By role
+  avw_pick_project: Choose a project to see its roles. Select a status count to see the list.
+  avw_pick_role: Select a role name to see its transitions.
+  avw_members: Active members with this role, including inherited and group assignments. Implicit public permissions do not create memberships.
+  avw_always: General
+  avw_author: Author
+  avw_assignee: Assignee
+  avw_additional: This tab only shows additional rules. General rules still apply.
+  avw_remove: Remove transition
+  avw_impact: This rule applies globally to this tracker and role. Currently affected active projects (%{total}). Future projects with this combination will also inherit the rule.
+  avw_confirm: Confirm change
+  avw_expand: "Expand / shrink"
+  avw_new_workflow: "New workflow"
+  avw_edit_workflow: "Edit workflow"
+  avw_copy_workflow: "Copy workflow"
+  avw_choose_role: "Select a role"
+  avw_target_tracker: "Target tracker"
+  avw_source_tracker: "Source tracker"
+  avw_source_role: "Source role"
+  avw_target_role: "Target role"
+  avw_empty_hint: "This tracker has no transitions. Select New workflow or Copy workflow to get started."
+  avw_all_configured: "All available roles already have a workflow. Select Edit workflow."
+  avw_copy_scope: "Copying replaces all transitions and field permissions at the destination. The source stays unchanged."
+  avw_replace: "I confirm that I want to replace the existing destination rules."
+  avw_invalid_setup: "Check the selection. The source must have transitions and differ from the destination. For a new workflow, choose a role without transitions and at least one status."
+  avw_before: "Before"
+  avw_after: "After"
+  avw_open_editor: "Open editor"
+  avw_review_copy: "Review copy"
+  avw_undo: "Undo"
+  avw_redo: "Redo"
+  avw_save: "Save changes"
+  avw_add_states: "Add statuses"
+  avw_graph: "Diagram"
+  avw_grid: "Matrix"
+  avw_layout: "Arrange"
+  avw_hint: "Click + to add destinations or drag + to another status. Drag a card to move it. Select an arrow to remove it."
+  avw_grid_hint: "Rows are starting points. Check allowed destinations in the columns. Click a row name to toggle the whole row."
+  avw_detached: "Unconnected"
+  avw_pending: "Unsaved changes"
+  avw_stale: "Workflow or projects changed. Reload and review before saving again."
+  avw_error: "Save could not be confirmed. Check your session and try again."
+  avw_transitions: "Transitions"
+  avw_adds: "Added transitions"
+  avw_drops: "Removed transitions"
+  avw_empty: "Saving will leave this role without transitions."
+  avw_connect: "Connect from"
+  avw_select_target: "Select at least one destination"
+  avw_remove_state: "Remove from diagram"
+  avw_global: "Applies to all projects using this tracker and role, including future projects. Currently identified active projects are listed below."
+  avw_js: "Enable JavaScript to edit."
+  avw_unlinked: "Only connected statuses are saved. Connect these statuses to keep them."
+  avw_fields_ui:
+    field: "Field"
+    configure: "Configure field"
+    allFields: "All fields"
+    configured: "With rules"
+    normal: "No rule"
+    fixed: "Required by configuration"
+    other: "Rules outside used statuses"
+    outside: "Other statuses"
+    active: "Tracker statuses"
+    bulk: "Bulk edit"
+    copy: "Copy permissions"
+    source: "Copy from"
+    targets: "Target statuses"
+    replace: "Replaces all editable field rules at the destinations, including empty rules."
+    selectAll: "Select visible"
+    clear: "Clear selection"
+    emptyFields: "No rules match these filters."
+    list: "List"
+    matrix: "Field matrix"
+    byState: "Fields for"
+    countChanges: "Permission changes"
+    filterHint: "Choose a field to edit its rules by status."
+    noStates: "Add statuses to the workflow to configure permissions."
+    rule: "Rule"
+    allTypes: "All types"
+    skip: "Hidden fields and incompatible rules are skipped."
+    changed: "Changes"
+    selectFields: "Fields"
+    status: "Status"
+    outsideHint: "These rules are kept even when the tracker no longer uses the statuses. They only change if edited here."
+    allRules: "All rules"
+    applyFiltered: Apply to all results
+  avw_incompatible: "Copy stopped. Check for deleted statuses and fields that are unavailable, hidden or incompatible at the destination."

@@ -1,0 +1,25 @@
+<% if @roles.empty? %>
+  <p class="nodata"><%= l(:avw_no_roles) %></p>
+<% else %>
+  <div class="avw-tools">
+    <p><%= l(:avw_pick_role) %></p>
+    <%= search_field_tag :avw_filter, nil, placeholder: l(:avw_filter), 'aria-label': l(:avw_filter) %>
+  </div>
+  <table class="list">
+    <thead><tr>
+      <th><%= l(:label_role) %></th><th><%= l(:avw_statuses) %></th><th><%= l(:avw_projects) %></th>
+      <% if @selected_project %><th><%= l(:label_user_plural) %></th><% end %>
+    </tr></thead>
+    <tbody>
+      <% @roles.each do |role| %>
+        <% selection = @context.merge(role_id: role.id) %>
+        <tr>
+          <td><%= render 'badge', role: role %> <%= link_to role.name, visual_workflows_path(selection) %></td>
+          <td><%= render 'count', kind: 'statuses', items: @overview.statuses_for(role), role: role %></td>
+          <td><%= render 'count', kind: 'projects', items: @overview.projects_for(role), role: role %></td>
+          <% if @selected_project %><td><%= link_to l(:label_user_plural), visual_workflow_users_path(selection) %></td><% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

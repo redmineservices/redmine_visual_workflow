@@ -1,0 +1,69 @@
+<% content_for :header_tags do %>
+  <%= stylesheet_link_tag 'visual_workflows', plugin: 'redmine_visual_workflow' %>
+  <%= javascript_include_tag 'visual_workflows', plugin: 'redmine_visual_workflow', defer: true %>
+<% end %>
+<%= title l(:avw_title) %>
+<section id="avw" data-search="<%= l(:label_search) %>">
+  <nav class="avw-nav avw-actions">
+    <% %w[new edit copy].each do |task| %>
+      <%= link_to l(:"avw_#{task}_workflow"), visual_workflows_path(tracker_id: @tracker&.id, task: task),
+                  'aria-current': (@task == task ? 'page' : nil) %>
+    <% end %>
+    <% if @task %><%= link_to l(:button_cancel), visual_workflows_path(tracker_id: @tracker&.id) %><% end %>
+  </nav>
+  <%= form_tag visual_workflows_path, method: :get, class: 'avw-selector' do %>
+    <%= hidden_field_tag :view, 'roles' if @by_role %>
+    <%= hidden_field_tag :task, @task if @task %>
+    <%= label_tag :avw_tracker, @task == 'copy' ? l(:avw_target_tracker) : l(:label_tracker) %>
+    <%= select_tag :tracker_id, options_from_collection_for_select(@trackers, :id, :name, @tracker&.id),
+                   id: 'avw_tracker', prompt: l(:avw_choose), required: true %>
+    <noscript><%= submit_tag l(:button_apply) %></noscript>
+  <% end %>
+  <% if @editor %>
+    <%= render 'editor' %>
+  <% elsif @overview && @task %>
+    <%= render 'setup' %>
+  <% elsif @overview %>
+    <% if @overview.roles.empty? %><p class="warning"><%= l(:avw_empty_hint) %></p><% end %>
+    <nav class="avw-nav">
+      <% [['projects', :avw_by_project], ['roles', :avw_by_role]].each do |mode, label| %>
+        <%= link_to l(label), visual_workflows_path(tracker_id: @tracker.id, view: mode),
+                    'aria-current': (@context[:view] == mode ? 'page' : nil) %>
+      <% end %>
+    </nav>
+    <div class="avw-summary">
+      <h3><%= @tracker.name %></h3>
+      <span><strong><%= @overview.roles.size %></strong> <%= l(:avw_roles) %></span>
+      <%= render 'count', kind: 'statuses', items: @overview.statuses, role: nil %>
+      <%= render 'count', kind: 'projects', items: @overview.tracker_projects, role: nil %>
+    </div>
+    <% if @selected_project || @role %>
+      <div class="avw-tools">
+        <%= link_to "← #{l(@role ? :avw_roles : :avw_projects)}", visual_workflows_path(@role ? @context.except(:role_id) : @context.except(:project_id)) %>
+        <% if @selected_project %><strong><%= @selected_project.name %></strong><% end %>
+      </div>
+    <% end %>
+    <% if !@by_role && !@selected_project %>
+      <%= render 'projects' %>
+    <% else %>
+      <%= render 'roles' %>
+    <% end %>
+    <p class="avw-empty" hidden><%= l(:label_no_data) %></p>
+      <dialog aria-labelledby="avw-heading">
+        <form method="dialog"><button type="submit" class="icon-only icon-close" aria-label="<%= l(:button_close) %>"><%= sprite_icon('close') %></button></form>
+        <h3 id="avw-heading"></h3>
+        <%= search_field_tag :avw_search, nil, placeholder: l(:label_search), 'aria-label': l(:label_search), autofocus: true %>
+        <ul id="avw-statuses">
+          <% @overview.statuses.each do |status| %>
+            <li data-id="<%= status.id %>"><%= status.name %> <small><%= status.is_closed? ? l(:label_closed_issues) : l(:label_open_issues) %></small></li>
+          <% end %>
+        </ul>
+        <ul id="avw-projects">
+          <% @overview.tracker_projects.each do |project| %>
+            <li data-id="<%= project.id %>"><%= link_to project.name, project_path(project) %> <small><%= project.identifier %></small></li>
+          <% end %>
+        </ul>
+        <p class="avw-empty" hidden><%= l(:label_no_data) %></p>
+      </dialog>
+  <% end %>
+</section>

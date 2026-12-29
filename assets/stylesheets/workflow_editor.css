@@ -1,0 +1,122 @@
+#avw:has(#wf) {max-width:none}
+#wf {margin:16px 0;background:white;color:#243750;border:1px solid #cdd8e5;border-radius:12px;box-shadow:0 3px 12px #203c6010;font-size:14px;overflow:hidden}
+#wf.expanded {position:fixed;inset:8px;z-index:10000;margin:0;display:flex;flex-direction:column}
+#wf.expanded #wf-viewport {flex:1}
+#wf .wf-row {display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px}
+#wf .wf-header {border-bottom:1px solid #e3e9f2;gap:12px}
+#wf .wf-space {flex:1}
+#wf button,#wf select {font:inherit;font-weight:600;cursor:pointer;background:white;color:#29425e;border:1px solid #c9d6e5;border-radius:7px;box-shadow:none;padding:7px 12px;min-height:34px;height:auto;line-height:1.3}
+#wf select {padding-right:28px}
+#wf button:hover:not(:disabled),#wf button[aria-pressed=true] {background:#e5f0ff;color:#1247a0;border-color:#94b7eb}
+#wf button.primary {background:#175bb5;color:white;border-color:#175bb5}
+#wf button.primary:hover:not(:disabled) {background:#103f87;color:white}
+#wf button:disabled {opacity:.45;cursor:default}
+#wf .wf-group {display:flex}
+#wf .wf-group button:first-child {border-radius:7px 0 0 7px}
+#wf .wf-group button:last-child {border-radius:0 7px 7px 0;margin-left:-1px}
+#wf #wf-remove,#wf-error,#wf .minus {color:#b63039}
+#wf .plus {color:#09715c}
+#wf-hint {padding:0 16px 12px;color:#516680;font-size:13px}
+#wf-viewport {position:relative;overflow:auto;height:clamp(380px,55vh,780px);border-block:1px solid #d6e0ed;background:radial-gradient(#cfdaea 1px, transparent 1px) 0 0/18px 18px #f6f9fd}
+#wf-canvas {position:relative}
+#wf-canvas svg {position:absolute;width:100%;height:100%;inset:0}
+#wf-canvas g path {stroke:#637c9f;stroke-width:2.5;fill:none;cursor:pointer}
+#wf-canvas g path.dim {opacity:.12}
+#wf-canvas g path.added,#wf-canvas g path.ghost {stroke:#008574}
+#wf-canvas g path.ghost {pointer-events:none;stroke-dasharray:6 3}
+#wf-canvas g path:hover,#wf-canvas g path.chosen {stroke:#c73b3b;stroke-width:5}
+#wf .wf-card {box-sizing:border-box;position:absolute;display:flex;align-items:center;width:196px;height:60px;border-radius:11px;background:white;border:1.5px solid #9db4cf;box-shadow:0 3px 7px #18325614;padding:6px 26px 6px 14px;cursor:grab;touch-action:none;user-select:none;font-weight:600}
+#wf .wf-card span {overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+#wf .wf-card[data-id="0"] {background:#183959;color:white;border-color:#183959}
+#wf .wf-card.target,#wf .wf-card:hover {border-color:#008574;box-shadow:0 0 0 3px #00857438}
+#wf .wf-card.detached {border-style:dashed}
+#wf .wf-card button {position:absolute;width:28px;height:28px;min-height:0;padding:0;right:-14px;border-radius:50%;font-size:20px;line-height:24px;color:#1255ae;touch-action:none}
+#wf .wf-card .wf-drop {top:-12px;right:9px;font-size:16px;color:#ac3333;width:22px;height:22px;line-height:18px}
+#wf .wf-footer {gap:18px;font-size:13px}
+#wf-dirty {color:#95540d;font-weight:bold}
+#wf-viewport.grid {background:white}
+#avw #wf-table {width:max-content;border-collapse:separate;border-spacing:0;margin:0}
+#avw #wf-table :is(td,th) {width:auto;padding:2px;background:#fff;border:solid #e3eaf3;border-width:0 1px 1px 0;text-align:center;color:#334860}
+#avw #wf-table th {position:sticky;left:0;z-index:1;background:#edf3fb;text-align:left}
+#avw #wf-table tr:first-child th {top:0;vertical-align:bottom;padding:8px;writing-mode:vertical-rl;font-size:12px}
+#avw #wf-table tr:first-child th:first-child {z-index:2;writing-mode:horizontal-tb}
+#avw #wf-table button {padding:0;min-height:26px;height:26px;width:28px;background:#f0f4f9;border:0;border-radius:4px}
+#avw #wf-table th button {width:100%;text-align:left;padding:0 8px;white-space:nowrap;font-size:12px;background:transparent}
+#avw #wf-table button[aria-pressed=true] {background:#205da8;color:white}
+#avw #wf-table button.added {background:#008574}
+#avw #wf-table button.removed {background:#ffe5e3}
+#avw #wf-table button:hover {outline:2px solid #4487df}
+#wf dialog {box-shadow:0 12px 64px #162c5033}
+#wf dialog .wf-row {justify-content:flex-end;padding:14px 0 0}
+#wf dialog select,#wf-search {width:100%;margin:8px 0;box-sizing:border-box}
+#wf #wf-search {padding:10px;height:auto}
+#wf-options,#wf-diff,#wf-list {overflow:auto;max-height:35vh;line-height:1.8}
+#wf-list {max-height:20vh}
+#avw #wf-picker {box-sizing:border-box;width:min(584px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px)}
+#wf-options {border:1px solid #cdd8e5;border-radius:7px;overscroll-behavior:contain}
+#wf-options label {display:flex;align-items:center;justify-content:flex-start;gap:10px;cursor:pointer;padding:8px 12px;min-height:40px;box-sizing:border-box;text-align:start;overflow-wrap:anywhere;line-height:1.4}
+#wf-options label + label {border-top:1px solid #e6ecf4}
+#wf-options label:focus-within {outline:2px solid #4487df;outline-offset:-2px}
+#wf-options label:hover {background:#f3f6fa;color:#163765}
+#wf-options label:has(:checked) {background:#e3efff;color:#163765}
+/* Keep the general Redmine dialog input width off the checkboxes. */
+#avw #wf-options input[type=checkbox] {flex:0 0 17px;width:17px;height:17px;margin:0;accent-color:#175bb5}
+@media (max-width:480px) {
+  #avw #wf-picker {padding:14px}
+  #wf-picker .wf-row {gap:6px}
+  #wf-picker .wf-row button {padding:7px 9px}
+}
+#wf summary {cursor:pointer}
+#wf-unlinked {padding:8px 16px;color:#754005;background:#fff3db}
+
+/* Field permissions */
+#wf-fields-panel {padding:16px;box-sizing:border-box}
+#wf .fp-tools {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+#wf .fp-tools strong {font-size:14px}
+#wf button.fp-outside {margin-left:auto;border:0;color:#526682;text-decoration:underline;font-weight:400}
+#wf .fp-note {padding:10px;background:#f1f5fb;color:#364f70;border-radius:6px;line-height:1.5}
+#wf .fp-results {overflow:auto;max-height:42vh}
+#wf .fp-name {display:flex;flex-direction:column;gap:3px;text-align:left;overflow-wrap:anywhere}
+#wf .fp-name small {font-size:12px;color:#516681;font-weight:400}
+#avw #wf .fp-table {width:100%;border-spacing:0;border-collapse:separate;margin:0}
+#avw #wf .fp-table :is(td,th) {border:0;border-bottom:1px solid #e4eaf2;padding:10px;width:auto;text-align:center;vertical-align:middle}
+#avw #wf .fp-table th {background:#eff4fa;color:#3b536f;position:sticky;top:0;z-index:2}
+#avw #wf .fp-table :is(td,th):first-child {text-align:left;min-width:140px;position:sticky;left:0}
+#avw #wf .fp-table td:first-child {background:white;z-index:1}
+#avw #wf .fp-table th:first-child {z-index:3}
+#avw #wf .fp-matrix :is(td,th) {padding:5px}
+#wf .fp-tag {display:inline-block;font-size:13px;font-weight:600;min-width:25px;padding:4px 9px;border-radius:6px}
+#wf :is(.fp-tag,select,button[aria-pressed=true]).fp-readonly {background:#e5efff;color:#164e98;border-color:#95b9e8}
+#wf :is(.fp-tag,select,button[aria-pressed=true]).fp-required {background:#ffefd9;color:#86440b;border-color:#e5ad60}
+#wf .fp-changed {box-shadow:inset 3px 0 #008574}
+#avw #wf-field-dialog {width:min(780px,calc(100vw - 24px));max-width:none;box-sizing:border-box;max-height:calc(100dvh - 24px);color:#243750;background:white}
+#avw #wf-field-dialog select {width:auto;margin:0;max-width:100%}
+#avw #wf :is(.fp-body,.fp-tools) input[type=search] {box-sizing:border-box;border:1px solid #b5c7db;min-width:120px;padding:8px 10px;height:36px;border-radius:6px;flex:1;background:white;color:#243750}
+#wf .fp-scroll {overflow:auto;max-height:48vh;overscroll-behavior:contain}
+#wf .fp-row,#wf button.fp-pick {display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;flex-wrap:wrap;border:0;border-bottom:1px solid #e3eaf3;border-radius:0;padding:8px 10px;box-sizing:border-box}
+#wf .fp-row button,#wf .fp-body .fp-tools button,#wf .fp-table select {font-size:12px;padding:5px 8px;min-height:30px}
+#wf .fp-table select {padding-right:22px}
+#wf .fp-columns {display:flex;gap:16px;flex-wrap:wrap}
+#wf .fp-columns>div {flex:1 1 240px;min-width:0}
+#wf .fp-columns input[type=search] {margin:8px 0}
+#wf .fp-columns label {display:flex;align-items:center;gap:10px;cursor:pointer;padding:7px;line-height:1.5;overflow-wrap:anywhere}
+#wf .fp-columns label:has(:checked) {background:#e5efff}
+#avw #wf .fp-columns input[type=checkbox] {width:16px;height:16px;flex:0 0 16px;margin:0}
+#wf .wf-card.has-fields {align-items:flex-start}
+#wf .wf-card.has-fields span {font-size:13px;line-height:15px}
+#wf .wf-card button.fp-card {position:absolute;left:12px;bottom:2px;right:auto;top:auto;width:auto;height:auto;font-size:11px;line-height:16px;padding:0 4px;color:#175bb5;background:#edf4ff;border:0;border-radius:4px}
+#wf .wf-card button.fp-card:hover {text-decoration:underline}
+#wf .wf-group {flex-wrap:wrap}
+@media (max-width:600px) {
+  #avw #wf-field-dialog,#wf-fields-panel {padding:10px}
+  #wf .fp-row {padding:7px 4px}
+  #wf .fp-row button {padding:5px;font-size:11px}
+  #wf .fp-columns .fp-scroll {max-height:20vh}
+  #wf button.fp-outside {margin-left:0}
+}
+#wf button.fp-tag {min-height:28px;min-width:42px;padding:3px 9px;border:0}
+#wf button.fp-tag:hover {text-decoration:underline}
+#wf #wf-field-dialog .fp-tools button {border:1px solid #c9d6e5}
+#wf #wf-field-dialog .wf-group {gap:3px}
+#wf #wf-field-dialog .wf-group button {border-radius:5px;border:1px solid #d5dfe9}
+#wf #wf-field-dialog button[aria-pressed=true] {border-color:currentColor}

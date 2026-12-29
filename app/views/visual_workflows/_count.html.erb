@@ -1,0 +1,6 @@
+<% label = l(:"avw_#{kind}") %>
+<% heading = [@tracker.name, role&.name, label, items.size].compact.join(' · ') %>
+<%= button_tag type: 'button', class: 'avw-count', disabled: items.empty?, 'aria-label': heading,
+               data: {kind: kind, ids: items.map(&:id).join(',')} do %>
+  <strong><%= items.size %></strong><%= " #{label}" unless role %>
+<% end %>

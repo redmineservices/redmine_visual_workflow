@@ -1,0 +1,20 @@
+name: Package
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  archives:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: script/package ../releases
+      - uses: actions/upload-artifact@v4
+        with:
+          name: redmine_visual_workflow
+          path: ../releases/*
+          if-no-files-found: error

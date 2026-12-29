@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+name=redmine_visual_workflow
+version=$(sed -n "s/^  version '\([^']*\)'$/\1/p" init.rb)
+[[ -n "$version" && -z "$(git status --porcelain)" ]] || { echo "Use a clean checkout with a version in init.rb." >&2; exit 1; }
+out=${1:-../releases}
+mkdir -p "$out"
+base="$name-$version"
+git archive --prefix="$name/" --format=zip -o "$out/$base.zip" HEAD
+git archive --prefix="$name/" --format=tar HEAD | gzip -n > "$out/$base.tar.gz"
+(
+  cd "$out"
+  unzip -tq "$base.zip"
+  tar -tzf "$base.tar.gz" | grep -Fx "$name/init.rb"
+  sha256sum "$base.zip" "$base.tar.gz" > "$base.sha256"
+  sha256sum -c "$base.sha256"
+)

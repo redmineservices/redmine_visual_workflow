@@ -1,0 +1,6 @@
+* text=auto
+*.png binary
+.github export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
+script export-ignore

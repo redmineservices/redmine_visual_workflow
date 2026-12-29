@@ -1,0 +1,95 @@
+es:
+  avw_title: "Visual Workflow (Vista previa)"
+  avw_choose: Selecciona un tracker
+  avw_roles: Roles
+  avw_statuses: Estados
+  avw_projects: Proyectos
+  avw_filter: Buscar rol o siglas
+  avw_no_roles: Este tracker no tiene transiciones configuradas para roles de workflow.
+  avw_by_project: Por proyecto
+  avw_by_role: Por rol
+  avw_pick_project: Elige un proyecto para consultar sus roles. Pulsa el número de estados para verlos.
+  avw_pick_role: Pulsa el nombre de un rol para ver sus transiciones.
+  avw_members: Miembros activos con este rol, incluidas las asignaciones heredadas y por grupo. Los permisos públicos implícitos no generan miembros.
+  avw_always: General
+  avw_author: Autor
+  avw_assignee: Asignado
+  avw_additional: Esta pestaña solo muestra reglas adicionales. También se aplican las reglas generales.
+  avw_remove: Quitar transición
+  avw_impact: Esta regla es global para el tracker y el rol. Proyectos activos afectados actualmente (%{total}). También se aplicará en futuros proyectos con esta combinación.
+  avw_confirm: Confirmar modificación
+  avw_expand: "Ampliar / reducir"
+  avw_new_workflow: "Nuevo workflow"
+  avw_edit_workflow: "Editar workflow"
+  avw_copy_workflow: "Copiar workflow"
+  avw_choose_role: "Selecciona un rol"
+  avw_target_tracker: "Tracker de destino"
+  avw_source_tracker: "Tracker de origen"
+  avw_source_role: "Rol de origen"
+  avw_target_role: "Rol de destino"
+  avw_empty_hint: "Este tracker no tiene transiciones. Selecciona Nuevo workflow o Copiar workflow para empezar."
+  avw_all_configured: "Todos los roles disponibles ya tienen workflow. Selecciona Editar workflow."
+  avw_copy_scope: "La copia sustituye todas las transiciones y los permisos de campos del destino. El origen se conserva."
+  avw_replace: "Confirmo que quiero reemplazar las reglas existentes del destino."
+  avw_invalid_setup: "Revisa la selección. El origen debe tener transiciones y ser distinto del destino. Para empezar desde cero, elige un rol sin workflow y al menos un estado."
+  avw_before: "Antes"
+  avw_after: "Después"
+  avw_open_editor: "Abrir editor"
+  avw_review_copy: "Revisar copia"
+  avw_undo: "Deshacer"
+  avw_redo: "Rehacer"
+  avw_save: "Guardar cambios"
+  avw_add_states: "Añadir estados"
+  avw_graph: "Diagrama"
+  avw_grid: "Matriz"
+  avw_layout: "Ordenar"
+  avw_hint: "Pulsa + en un estado para añadir destinos o arrastra el + hasta otro estado. Arrastra la tarjeta para moverla. Pulsa una flecha para quitarla."
+  avw_grid_hint: "Cada fila indica desde dónde sales. Marca los destinos permitidos en las columnas. Pulsa el nombre de una fila para marcarla o desmarcarla entera."
+  avw_detached: "Sin conectar"
+  avw_pending: "Cambios pendientes"
+  avw_stale: "El workflow o sus proyectos han cambiado. Recarga la página y revisa los cambios antes de volver a guardar."
+  avw_error: "No se pudo confirmar el guardado. Comprueba tu sesión y vuelve a intentarlo."
+  avw_transitions: "Transiciones"
+  avw_adds: "Transiciones añadidas"
+  avw_drops: "Transiciones eliminadas"
+  avw_empty: "Si guardas, el rol se quedará sin transiciones."
+  avw_connect: "Conectar desde"
+  avw_select_target: "Elige al menos un destino"
+  avw_remove_state: "Retirar del diagrama"
+  avw_global: "Se aplicará a todos los proyectos que usen este tracker y rol, incluidos los futuros. Estos son los proyectos activos identificados actualmente."
+  avw_js: "Activa JavaScript para editar."
+  avw_unlinked: "Estos estados solo se guardarán si los conectas."
+  avw_fields_ui:
+    field: "Campo"
+    configure: "Configurar campo"
+    allFields: "Todos los campos"
+    configured: "Con reglas"
+    normal: "Sin regla"
+    fixed: "Obligatorio por configuración"
+    other: "Reglas fuera de los estados usados"
+    outside: "Otros estados"
+    active: "Estados del tracker"
+    bulk: "Edición múltiple"
+    copy: "Copiar permisos"
+    source: "Copiar desde"
+    targets: "Estados de destino"
+    replace: "Reemplaza las reglas de los campos editables en los destinos, incluidas las reglas vacías."
+    selectAll: "Seleccionar visibles"
+    clear: "Desmarcar todo"
+    emptyFields: "No hay reglas con estos filtros."
+    list: "Lista"
+    matrix: "Matriz de campos"
+    byState: "Campos de"
+    countChanges: "Cambios en permisos"
+    filterHint: "Elige un campo para gestionar sus reglas por estado."
+    noStates: "Añade estados al workflow para configurar permisos."
+    rule: "Regla"
+    allTypes: "Todos los tipos"
+    skip: "Los campos ocultos y las reglas incompatibles se omiten."
+    changed: "Cambios"
+    selectFields: "Campos"
+    status: "Estado"
+    outsideHint: "Estas reglas se conservan aunque el tracker ya no use los estados. Solo se modifican si las editas aquí."
+    allRules: "Todas las reglas"
+    applyFiltered: Aplicar a todos los resultados
+  avw_incompatible: "Copia cancelada. Revisa si hay estados eliminados o campos no disponibles, ocultos o incompatibles en el destino."

@@ -1,0 +1,68 @@
+<% content_for :header_tags do %>
+  <%= stylesheet_link_tag 'workflow_editor', plugin: 'redmine_visual_workflow' %>
+  <%= javascript_include_tag 'workflow_editor', plugin: 'redmine_visual_workflow', defer: true %>
+<% end %>
+<% labels = %w[hint projects additional grid_hint unlinked detached pending stale error transitions adds drops empty connect remove_state].index_with { |key| l(:"avw_#{key}") } %>
+<% perms = @editor.permissions %>
+<% fields = perms.fields.to_h do |key, meta|
+     [key, meta.merge(name: meta[:name] || l("field_#{key.delete_suffix('_id')}"), custom: meta.key?(:name))]
+   end %>
+<% labels.merge!(l(:avw_fields_ui)) %>
+<% labels.merge!(readonly: l(:label_readonly), required: l(:label_required), search: l(:label_search),
+                 apply: l(:button_apply), cancel: l(:button_cancel), edit: l(:button_edit),
+                 custom: l(:label_custom_field_plural), core: l(:field_core_fields),
+                 hidden: l(:label_hidden), permissions: l(:label_fields_permissions), states: l(:avw_statuses)) %>
+<% data = {tracker_id: @tracker.id, role_id: @role.id, statuses: @editor.statuses.merge(0 => l(:label_issue_new)),
+           fields: fields, rules: perms.rules, used: perms.used, display: params[:display],
+           edges: @editor.edges.to_a, revision: @editor.revision, projects: @editor.projects,
+           labels: labels, url: save_visual_changes_path, layer: params[:layer]} %>
+<section id="wf" data-config="<%= data.to_json %>">
+  <div class="wf-row wf-header">
+    <%= link_to "← #{l(:avw_roles)}", visual_workflows_path(@context.except(:role_id)) %>
+    <strong><%= @tracker.name %> / <%= render 'badge', role: @role %><%= @role.name %></strong>
+    <span class="wf-space"></span>
+    <button id="wf-undo">↶ <%= l(:avw_undo) %></button><button id="wf-redo">↷ <%= l(:avw_redo) %></button>
+    <button id="wf-save" class="primary" disabled><%= l(:avw_save) %></button>
+  </div>
+  <div class="wf-row">
+    <button id="wf-add" class="primary">＋ <%= l(:avw_add_states) %></button>
+    <span class="wf-group"><button id="wf-graph"><%= l(:avw_graph) %></button><button id="wf-grid"><%= l(:avw_grid) %></button><button id="wf-fields"><%= l(:label_fields_permissions) %></button></span>
+    <%= select_tag :wf_layer, options_for_select(RedmineVisualWorkflow::Editor::LAYERS.map { |key| [l(:"avw_#{key}"), key] }), 'aria-label': l(:label_status_transitions) %>
+    <span class="wf-space"></span>
+    <button id="wf-remove" hidden><%= l(:avw_remove) %></button>
+    <button id="wf-layout"><%= l(:avw_layout) %></button>
+    <button id="wf-zoom-out" aria-label="−">−</button><button id="wf-zoom-in" aria-label="+">＋</button>
+    <button id="wf-full" title="<%= l(:avw_expand) %>">⛶</button>
+  </div>
+  <div id="wf-hint" role="status"></div>
+  <div id="wf-unlinked" hidden></div>
+  <div id="wf-viewport">
+    <div id="wf-canvas"><svg xmlns="http://www.w3.org/2000/svg"><defs>
+      <marker id="wf-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="context-stroke"/></marker>
+    </defs><g></g></svg></div>
+    <div id="wf-fields-panel" hidden></div>
+    <table id="wf-table" hidden></table>
+  </div>
+  <div class="wf-row wf-footer">
+    <span><b id="wf-states"></b> <%= l(:avw_statuses) %></span>
+    <span id="wf-count"></span><span id="wf-dirty"></span>
+    <span class="wf-space"></span><button id="wf-projects"></button>
+  </div>
+  <dialog id="wf-picker">
+    <h3><%= l(:avw_add_states) %></h3>
+    <label><%= l(:avw_connect) %> <select id="wf-origin"></select></label>
+    <input type="search" id="wf-search" placeholder="<%= l(:label_search) %>" autofocus>
+    <div id="wf-options"></div>
+    <div class="wf-row"><button data-close><%= l(:button_cancel) %></button><button class="primary" id="wf-insert"><%= l(:button_add) %></button></div>
+  </dialog>
+  <dialog id="wf-field-dialog"></dialog>
+  <dialog id="wf-review">
+    <h3><%= @tracker.name %> / <%= @role.name %></h3>
+    <p id="wf-summary"></p><div id="wf-diff"></div>
+    <p><%= l(:avw_global) %></p>
+    <details><summary><%= l(:avw_projects) %> (<span id="wf-total"></span>)</summary><div id="wf-list"></div></details>
+    <p id="wf-error" role="alert"></p>
+    <div class="wf-row"><button data-close><%= l(:button_cancel) %></button><button class="primary" id="wf-confirm"><%= l(:avw_save) %></button></div>
+  </dialog>
+  <noscript><%= l(:avw_js) %></noscript>
+</section>
