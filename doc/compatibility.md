@@ -2,16 +2,17 @@
 
 ## Preview 0.2.0-pre.1
 
-The local compatibility run used Ruby 3.2.8, Rails 7.2.3.1 and Redmine with no other plugins installed. Each cell represents a separate run of 28 tests and 168 assertions. No tests were skipped.
+The local compatibility run used Ruby 3.2.8, Rails 7.2.3.1 (Redmine 6) or 8.1.4.1 (Redmine 7) and Redmine with no other plugins installed. Each cell represents a separate run of 28 tests and 168 assertions. No tests were skipped.
 
-| Redmine stable checkout | SQLite | MySQL 8.0.44 | PostgreSQL 16.16 |
+| Redmine version | SQLite | MySQL 8.0.44 | PostgreSQL 16.16 |
 | --- | --- | --- | --- |
-| 6.0.10 (`e844a85c`) | Passed | Passed | Passed |
-| 6.1.3 (`93051bd9`) | Passed | Passed | Passed |
+| 6.0.10 | Passed | Passed | Passed |
+| 6.1.3 | Passed | Passed | Passed |
+| 7.0.4 | Passed | Passed | Passed |
 
-The browser check used a separate Redmine 6.1.3 instance with sample data. An administrator added a transition and a required field in one save. The change was read back from both native Redmine screens.
+Browser checks used separate Redmine 6.1.3 and 7.0.4 instances with sample data. An administrator added a transition and a required field in one save. The change was read back from both native Redmine screens.
 
-The GitHub workflow targets the corresponding release tags. Check its results for your revision. The test matrix does not certify every patch, database configuration, browser, theme or plugin combination.
+The GitHub workflow targets the Redmine 6 release tags. Check its results for your revision. The test matrix does not certify every patch, database configuration, browser, theme or plugin combination.
 
 ## Operational notes
 

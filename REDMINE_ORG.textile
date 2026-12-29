@@ -13,7 +13,7 @@ h2. Features
 
 h2. Compatibility
 
-* Preview release for Redmine 6.0 and 6.1.
+* Preview release for Redmine 6.0, 6.1 and 7.0.
 * English, French and Spanish.
 * Administrator access and JavaScript required.
 * No additional gems or plugin migrations.

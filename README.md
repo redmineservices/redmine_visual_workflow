@@ -22,7 +22,7 @@ Design issue workflows and field permissions in Redmine. Pick a tracker and a ro
 
 ## Install
 
-Test on a staging instance with a current database backup. This preview targets Redmine 6.0 and 6.1. Use the Ruby and database versions supported by your Redmine installation, and a current browser with JavaScript enabled.
+Test on a staging instance with a current database backup. This preview targets Redmine 6.0, 6.1 and 7.0. Use the Ruby and database versions supported by your Redmine installation, and a current browser with JavaScript enabled.
 
 1. Download the ZIP or tarball and the checksum file from [Releases](https://github.com/redmineservices/redmine_visual_workflow/releases). Verify your download.
 2. Extract into the Redmine `plugins/` directory. The file `plugins/redmine_visual_workflow/init.rb` must exist directly at that path. If using a GitHub auto-generated source archive, rename the versioned folder.
