@@ -53,3 +53,8 @@ Back up the database. Move the old plugin directory outside `plugins/`, extract 
 See [verification and limitations](doc/compatibility.md), the [administrator guide](doc/guide.md) and [release notes](CHANGELOG.md). Report reproducible issues with anonymized examples on [GitHub](https://github.com/redmineservices/redmine_visual_workflow/issues). Use the [private reporting process](SECURITY.md) for security issues.
 
 Distributed under the [GNU GPL version 3 or later](LICENSE). See [NOTICE](NOTICE).
+
+
+## Redmine Services
+
+[View the screenshot and usage example](https://www.redmineservices.com/en/plugins/visual-workflow.html). For help with mapping transitions and reviewing field permissions across roles, [contact Redmine Services](https://www.redmineservices.com/en/plugins/visual-workflow.html#contact).
